@@ -5,8 +5,8 @@
 dnssd                                                           T. Lemon
 Internet-Draft                                                Apple Inc.
 Intended status: Standards Track                                 E. Dijk
-Expires: 4 May 2027                                    IoTconsultancy.nl
-                                                         31 October 2026
+Expires: 18 May 2027                                   IoTconsultancy.nl
+                                                        14 November 2026
 
 
  Multicast DNS conflict resolution using the Time Since Received (TSR)
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 May 2027.
+   This Internet-Draft will expire on 18 May 2027.
 
 Copyright Notice
 
@@ -689,13 +689,16 @@ Table of Contents
 
    There are use cases for TSR in which the same set of records, with
    the same TSR time, can be registered at multiple mDNS registrars on
-   multiple hosts.  Examples are: * an mDNS registrant that registers
-   its set of records to a remote SRP registrar via unicast, while at
-   the same time it advertises these records itself, if needed, using
-   mDNS as a backup solution. * a group of two or more mDNS proxies that
-   run a replication protocol, each one sharing any change to a set of
-   records with its peers.  Each proxy's mDNS registrar then can
-   advertise the same records, for redundancy.
+   multiple hosts.  Examples are:
+
+   *  an mDNS registrant that registers its set of records to a remote
+      SRP registrar via unicast, while at the same time it advertises
+      these records itself, if needed, using mDNS as a backup solution.
+
+   *  a group of two or more mDNS proxies that run a replication
+      protocol, each one sharing any change to a set of records with its
+      peers.  Each proxy's mDNS registrar then can advertise the same
+      records, for redundancy.
 
    If in such cases the registration triggers probing by an mDNS
    registrar, the situation of multiple mDNS registrars probing at the

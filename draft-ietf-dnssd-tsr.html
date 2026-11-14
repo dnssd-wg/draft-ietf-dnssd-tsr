@@ -13,7 +13,7 @@ being proxied, rather than advertised directly, e.g. when using a combined DNS-S
 registrar. A new EDNS option Time Since Received (TSR) is defined that communicates the time at which the set of
 resource records on a particular DNS owner name was most recently updated. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="mDNS" name="keyword">
 <meta content="TSR" name="keyword">
 <meta content="conflict resolution" name="keyword">
@@ -21,19 +21,19 @@ resource records on a particular DNS owner name was most recently updated.
 <meta content="DNS" name="keyword">
 <meta content="draft-ietf-dnssd-tsr-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.9.0
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.3
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.9.2
+    wcwidth 0.9.4
 -->
 <link href="draft-ietf-dnssd-tsr.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1034,7 +1034,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1049,11 +1049,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">TSR EDNS option for mDNS</td>
-<td class="right">October 2026</td>
+<td class="right">November 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Lemon &amp; Dijk</td>
-<td class="center">Expires 4 May 2027</td>
+<td class="center">Expires 18 May 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1066,12 +1066,12 @@ svg {
 <dd class="internet-draft">draft-ietf-dnssd-tsr-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-31" class="published">31 October 2026</time>
+<time datetime="2026-11-14" class="published">14 November 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-04">4 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-05-18">18 May 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1128,7 +1128,7 @@ resource records on a particular DNS owner name was most recently updated.<a hre
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 4 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 18 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1831,38 +1831,44 @@ on some mDNS registrar.<a href="#section-3.7-2" class="pilcrow">¶</a></p>
         </h3>
 <p id="section-3.8-1">There are use cases for TSR in which the same set of records, with the same TSR time, can be registered at multiple
 mDNS registrars on multiple hosts.
-Examples are:
-* an mDNS registrant that registers its set of records to a remote SRP registrar via unicast, while at the same time
-  it advertises these records itself, if needed, using mDNS as a backup solution.
-* a group of two or more mDNS proxies that run a replication protocol, each one sharing any change to a set of records
-  with its peers. Each proxy's mDNS registrar then can advertise the same records, for redundancy.<a href="#section-3.8-1" class="pilcrow">¶</a></p>
-<p id="section-3.8-2">If in such cases the registration triggers probing by an mDNS registrar, the situation of multiple mDNS registrars
+Examples are:<a href="#section-3.8-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.8-2.1">
+            <p id="section-3.8-2.1.1">an mDNS registrant that registers its set of records to a remote SRP registrar via unicast, while at the same time
+it advertises these records itself, if needed, using mDNS as a backup solution.<a href="#section-3.8-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.8-2.2">
+            <p id="section-3.8-2.2.1">a group of two or more mDNS proxies that run a replication protocol, each one sharing any change to a set of records
+with its peers. Each proxy's mDNS registrar then can advertise the same records, for redundancy.<a href="#section-3.8-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.8-3">If in such cases the registration triggers probing by an mDNS registrar, the situation of multiple mDNS registrars
 probing at the same time for the same data needs to be avoided.
 Therefore, the following requirement is imposed on any mDNS registrant using TSR:
 the mDNS registrant (out of multiple) that first registers a set of records to an mDNS registrar <span class="bcp14">MUST</span> wait until the
 records are successfully registered at this mDNS registrar, before it can trigger a registration at another mDNS registrar.
-This makes it likely that any probing, if needed, is performed by the first mDNS registrar only and not by others.<a href="#section-3.8-2" class="pilcrow">¶</a></p>
-<p id="section-3.8-3">For example, if multiple mDNS registrants are peers in a replication protocol, then the replication of records from
+This makes it likely that any probing, if needed, is performed by the first mDNS registrar only and not by others.<a href="#section-3.8-3" class="pilcrow">¶</a></p>
+<p id="section-3.8-4">For example, if multiple mDNS registrants are peers in a replication protocol, then the replication of records from
 the first (origin) peer to a second peer can only be confirmed to the second peer once the local registration to
 the mDNS registrar on the first peer's host returns 'success' which implies the probing was done and the mDNS announce
 message for the new records is either already sent on the link, or is pending transmission (i.e. queued
 for Layer 2 multicast).
 It is perfectly fine if the first peer sends the record data to the second peer earlier than that (for example, while
 probing is ongoing) but the second peer's mDNS registrant must not register this data yet to its local mDNS registrar
-before the first peer confirms its local registration was successful.<a href="#section-3.8-3" class="pilcrow">¶</a></p>
-<p id="section-3.8-4">Due to the above requirement, it will often be the case that one or more other mDNS registrars on the same link
+before the first peer confirms its local registration was successful.<a href="#section-3.8-4" class="pilcrow">¶</a></p>
+<p id="section-3.8-5">Due to the above requirement, it will often be the case that one or more other mDNS registrars on the same link
 already have the replicated records in their cache at the time that they receive the registration request
 from a local mDNS registrant.
 This cached data will then also have matching (equal) TSR times to the data being registered.
 In such cases, these mDNS registrars apply the second case in <a href="#locval" class="auto internal xref">Section 3.1</a> ("Both TSR times are the same")
-and no probing or announcing is performed for the data by these mDNS registrars.<a href="#section-3.8-4" class="pilcrow">¶</a></p>
-<p id="section-3.8-5">If an update by an mDNS registrant causes some RRsets to be removed on the mDNS registrar, then a goodbye
+and no probing or announcing is performed for the data by these mDNS registrars.<a href="#section-3.8-5" class="pilcrow">¶</a></p>
+<p id="section-3.8-6">If an update by an mDNS registrant causes some RRsets to be removed on the mDNS registrar, then a goodbye
 announcement is sent for those RRsets, but no probe is sent for RRs that are not removed.
 If some new RRs are added in an update on a name the mDNS registrar already owns, probing can be skipped because
 the mDNS registrar already knows it has ownership of the name.
-So the new RRs can simply be announced immediately.<a href="#section-3.8-5" class="pilcrow">¶</a></p>
-<p id="section-3.8-6">Note that if the TSR time for a set of records is updated by an mDNS registrant, but nothing else changes,
-the mDNS registrar does not re-probe those records as defined in <a href="#probing-tsr-change-only" class="auto internal xref">Section 3.2.1</a>.<a href="#section-3.8-6" class="pilcrow">¶</a></p>
+So the new RRs can simply be announced immediately.<a href="#section-3.8-6" class="pilcrow">¶</a></p>
+<p id="section-3.8-7">Note that if the TSR time for a set of records is updated by an mDNS registrant, but nothing else changes,
+the mDNS registrar does not re-probe those records as defined in <a href="#probing-tsr-change-only" class="auto internal xref">Section 3.2.1</a>.<a href="#section-3.8-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="handling-multi-packet-mdns-advertisements">
