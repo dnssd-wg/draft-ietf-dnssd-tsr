@@ -481,6 +481,7 @@ on some mDNS registrar.
 There are use cases for TSR in which the same set of records, with the same TSR time, can be registered at multiple
 mDNS registrars on multiple hosts.
 Examples are:
+
 * an mDNS registrant that registers its set of records to a remote SRP registrar via unicast, while at the same time
   it advertises these records itself, if needed, using mDNS as a backup solution.
 * a group of two or more mDNS proxies that run a replication protocol, each one sharing any change to a set of records
