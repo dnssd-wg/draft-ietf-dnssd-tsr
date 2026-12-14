@@ -694,6 +694,8 @@ from the device that is authoritative for that data.
 
 Unfortunately, for the most part these devices do not cache mDNS packets, but rather cache data advertised using
 mDNS. As a result, if such devices do not support TSR, we get no benefit from TSR.
+A device that relays received mDNS messages without modifying them, and without significant delay, passes on any
+TSR options unchanged and needs no specific TSR support.
 
 That said, such devices SHOULD support TSR, and if they do this might prevent some of their failure modes. What
 this would mean would be that any DNS RRs cached or forwarded by such devices would be accompanied by any TSR
@@ -705,6 +707,13 @@ would need to record the time at which they were received. When retransmitting s
 service would need to adjust the time offset in the TSR option, by first subtracting the time
 at which the cached RRs were received from the current time, and then increasing the offset in the applicable
 TSR option by that amount, up to the limit of 7 days.
+
+The allowed exception where the above 'SHOULD' requirement can be ignored, is a deployment in which by design
+none of the mDNS hosts use TSR.
+The consequence of not adhering to this requirement, in a deployment where some or all mDNS hosts use TSR,
+is that relayed DNS records may be treated as in conflict ({{procmes}}), which can cause the renaming of
+host names and service instance names that TSR is meant to prevent.
+Also, mDNS hosts supporting TSR cannot recognize the cached records as being stale, when more recent data is available.
 
 The use of such caches and forwarders is NOT RECOMMENDED. We mention the use of TSR for such use cases because
 it can mitigate some of the failure modes of such caches and forwarders. However, the use of Discovery Proxy
