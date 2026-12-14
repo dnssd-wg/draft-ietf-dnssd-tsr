@@ -337,9 +337,12 @@ not completed yet).
 In any such cases the mDNS registrar MUST put the requested records in the probing state and treat them as tentative,
 as with any new local mDNS registration, until they have been fully probed as described in {{Section 8.1 of RFC6762}}.
 
-If probing for the owner name was already in progress, it SHOULD continue without restarting: only the proposed
-records in the authority section ({{Section 8.2 of RFC6762}}) are updated for the probe messages that
-are still to be sent.
+If probing for the owner name is already in progress, the mDNS registrar MUST continue probing without restarting it.
+Every probe message ({{Section 8.2 of RFC6762}}) and announcement ({{Section 8.3 of RFC6762}}) that has not yet been
+passed to the network stack for transmission, at the time the newly registered records are accepted, MUST contain the
+newly registered records instead of the older records.
+Doing so keeps the total probing time the same as for any other registration and avoids potential (large) increases
+of the probing period.
 
 ## Probing resource records on names with TSR data
 
@@ -478,7 +481,7 @@ if an mDNS registrar that is flushing locally-registered data were to send a "go
 best be redundant and hence wasteful use of multicast, and at worst might cause valid data to be flushed from the cache
 on some mDNS registrar.
 
-## Suppression of redundant probing
+## Suppression of redundant probing {#redundant-probing}
 
 There are use cases for TSR in which the same set of records, with the same TSR time, can be registered at multiple
 mDNS registrars on multiple hosts.
