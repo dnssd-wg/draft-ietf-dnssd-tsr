@@ -669,8 +669,20 @@ network either for backup or for bulk data transfers. In this situation we have 
 advertisements.  The first is that of the mDNS registrar on the multihomed device, which is directly advertising
 its own service using mDNS. The second is the one or more advertising proxies that are advertising services
 registered via SRP using mDNS. Both datasets are coming from the same source, and the advertising proxy will use TSR
-to identify the source. To avoid spurious conflicts, a device that sometimes registers with SRP and sometimes
+to identify the source.
+
+To avoid spurious conflicts, a device that sometimes registers with SRP and sometimes
 advertises with mDNS SHOULD use TSR when advertising with mDNS.
+Also, it MUST calculate the TSR key checksum ({{tsrrr}}) based on the same SRP requester public key for any mDNS
+message it sends that contains a TSR option.
+
+The exception case, where the above 'SHOULD' recommendation cannot be followed, is when the mDNS registrar of the
+device does not support TSR, or has no API that lets applications provide TSR data.
+In that case, unless the device first removes its own SRP registration, the likely consequence is a conflict
+between the device's own mDNS advertisements and the
+advertising proxy's advertisements (of the device's earlier SRP registration).
+This would typically cause service(s) and host name to be renamed and, until the SRP lease expires,
+make them discoverable under two different names.
 
 ## TSR in networks with non-compliant mDNS caches
 
