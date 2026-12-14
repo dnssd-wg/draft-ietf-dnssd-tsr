@@ -958,9 +958,23 @@ Table of Contents
    one or more advertising proxies that are advertising services
    registered via SRP using mDNS.  Both datasets are coming from the
    same source, and the advertising proxy will use TSR to identify the
-   source.  To avoid spurious conflicts, a device that sometimes
-   registers with SRP and sometimes advertises with mDNS SHOULD use TSR
-   when advertising with mDNS.
+   source.
+
+   To avoid spurious conflicts, a device that sometimes registers with
+   SRP and sometimes advertises with mDNS SHOULD use TSR when
+   advertising with mDNS.  Also, it MUST calculate the TSR key checksum
+   (Section 2) based on the same SRP requester public key for any mDNS
+   message it sends that contains a TSR option.
+
+   The exception case, where the above 'SHOULD' recommendation cannot be
+   followed, is when the mDNS registrar of the device does not support
+   TSR, or has no API that lets applications provide TSR data.  In that
+   case, unless the device first removes its own SRP registration, the
+   likely consequence is a conflict between the device's own mDNS
+   advertisements and the advertising proxy's advertisements (of the
+   device's earlier SRP registration).  This would typically cause
+   service(s) and host name to be renamed and, until the SRP lease
+   expires, make them discoverable under two different names.
 
 8.3.  TSR in networks with non-compliant mDNS caches
 
@@ -975,7 +989,10 @@ Table of Contents
 
    Unfortunately, for the most part these devices do not cache mDNS
    packets, but rather cache data advertised using mDNS.  As a result,
-   if such devices do not support TSR, we get no benefit from TSR.
+   if such devices do not support TSR, we get no benefit from TSR.  A
+   device that relays received mDNS messages without modifying them, and
+   without significant delay, passes on any TSR options unchanged and
+   needs no specific TSR support.
 
    That said, such devices SHOULD support TSR, and if they do this might
    prevent some of their failure modes.  What this would mean would be
@@ -992,6 +1009,16 @@ Table of Contents
    cached RRs were received from the current time, and then increasing
    the offset in the applicable TSR option by that amount, up to the
    limit of 7 days.
+
+   The allowed exception where the above 'SHOULD' requirement can be
+   ignored, is a deployment in which by design none of the mDNS hosts
+   use TSR.  The consequence of not adhering to this requirement, in a
+   deployment where some or all mDNS hosts use TSR, is that relayed DNS
+   records may be treated as in conflict (Section 3.5), which can cause
+   the renaming of host names and service instance names that TSR is
+   meant to prevent.  Also, mDNS hosts supporting TSR cannot recognize
+   the cached records as being stale, when more recent data is
+   available.
 
    The use of such caches and forwarders is NOT RECOMMENDED.  We mention
    the use of TSR for such use cases because it can mitigate some of the

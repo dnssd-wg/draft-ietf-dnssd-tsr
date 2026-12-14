@@ -2049,8 +2049,18 @@ network either for backup or for bulk data transfers. In this situation we have 
 advertisements.  The first is that of the mDNS registrar on the multihomed device, which is directly advertising
 its own service using mDNS. The second is the one or more advertising proxies that are advertising services
 registered via SRP using mDNS. Both datasets are coming from the same source, and the advertising proxy will use TSR
-to identify the source. To avoid spurious conflicts, a device that sometimes registers with SRP and sometimes
-advertises with mDNS <span class="bcp14">SHOULD</span> use TSR when advertising with mDNS.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+to identify the source.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+<p id="section-8.2-2">To avoid spurious conflicts, a device that sometimes registers with SRP and sometimes
+advertises with mDNS <span class="bcp14">SHOULD</span> use TSR when advertising with mDNS.
+Also, it <span class="bcp14">MUST</span> calculate the TSR key checksum (<a href="#tsrrr" class="auto internal xref">Section 2</a>) based on the same SRP requester public key for any mDNS
+message it sends that contains a TSR option.<a href="#section-8.2-2" class="pilcrow">¶</a></p>
+<p id="section-8.2-3">The exception case, where the above '<span class="bcp14">SHOULD</span>' recommendation cannot be followed, is when the mDNS registrar of the
+device does not support TSR, or has no API that lets applications provide TSR data.
+In that case, unless the device first removes its own SRP registration, the likely consequence is a conflict
+between the device's own mDNS advertisements and the
+advertising proxy's advertisements (of the device's earlier SRP registration).
+This would typically cause service(s) and host name to be renamed and, until the SRP lease expires,
+make them discoverable under two different names.<a href="#section-8.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="tsr-in-networks-with-non-compliant-mdns-caches">
@@ -2064,7 +2074,9 @@ domain. These services generally cause mDNS to become unreliable in various ways
 able to use TSR to distinguish between stale data advertised by such devices, and fresh data advertised directly
 from the device that is authoritative for that data.<a href="#section-8.3-1" class="pilcrow">¶</a></p>
 <p id="section-8.3-2">Unfortunately, for the most part these devices do not cache mDNS packets, but rather cache data advertised using
-mDNS. As a result, if such devices do not support TSR, we get no benefit from TSR.<a href="#section-8.3-2" class="pilcrow">¶</a></p>
+mDNS. As a result, if such devices do not support TSR, we get no benefit from TSR.
+A device that relays received mDNS messages without modifying them, and without significant delay, passes on any
+TSR options unchanged and needs no specific TSR support.<a href="#section-8.3-2" class="pilcrow">¶</a></p>
 <p id="section-8.3-3">That said, such devices <span class="bcp14">SHOULD</span> support TSR, and if they do this might prevent some of their failure modes. What
 this would mean would be that any DNS RRs cached or forwarded by such devices would be accompanied by any TSR
 data applicable to them. When forwarded with no time delay, the TSR data could be copied verbatim (following
@@ -2074,12 +2086,18 @@ would need to record the time at which they were received. When retransmitting s
 service would need to adjust the time offset in the TSR option, by first subtracting the time
 at which the cached RRs were received from the current time, and then increasing the offset in the applicable
 TSR option by that amount, up to the limit of 7 days.<a href="#section-8.3-4" class="pilcrow">¶</a></p>
-<p id="section-8.3-5">The use of such caches and forwarders is <span class="bcp14">NOT RECOMMENDED</span>. We mention the use of TSR for such use cases because
+<p id="section-8.3-5">The allowed exception where the above '<span class="bcp14">SHOULD</span>' requirement can be ignored, is a deployment in which by design
+none of the mDNS hosts use TSR.
+The consequence of not adhering to this requirement, in a deployment where some or all mDNS hosts use TSR,
+is that relayed DNS records may be treated as in conflict (<a href="#procmes" class="auto internal xref">Section 3.5</a>), which can cause the renaming of
+host names and service instance names that TSR is meant to prevent.
+Also, mDNS hosts supporting TSR cannot recognize the cached records as being stale, when more recent data is available.<a href="#section-8.3-5" class="pilcrow">¶</a></p>
+<p id="section-8.3-6">The use of such caches and forwarders is <span class="bcp14">NOT RECOMMENDED</span>. We mention the use of TSR for such use cases because
 it can mitigate some of the failure modes of such caches and forwarders. However, the use of Discovery Proxy
 <span>[<a href="#RFC8766" class="cite xref">RFC8766</a>]</span> in such instances is preferred: as the size of the network covered by such caching and forwarding
 services increases, the amount of mDNS traffic they create increases, and this is often addressed by limiting which
 services are available for discovery. Discovery Proxy uses unicast DNS, and therefore does not suffer from
-these limitations.<a href="#section-8.3-5" class="pilcrow">¶</a></p>
+these limitations.<a href="#section-8.3-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
