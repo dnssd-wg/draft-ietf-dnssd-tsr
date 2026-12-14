@@ -1,6 +1,6 @@
 ---
-title: "Multicast DNS conflict resolution using the Time Since Received (TSR) EDNS option"
-abbrev: "TSR EDNS option for mDNS"
+title: "mDNS Responder Coordination and the Time Since Received (TSR) Option"
+abbrev: "mDNS Responder Coordination and TSR"
 category: std
 
 docname: draft-ietf-dnssd-tsr-latest
@@ -58,10 +58,12 @@ informative:
 
 --- abstract
 
-This document specifies a new conflict resolution mechanism for Multicast DNS (mDNS), for use in cases where the advertisement is
-being proxied, rather than advertised directly, e.g. when using a combined DNS-SD advertising proxy and SRP
-registrar. A new EDNS option Time Since Received (TSR) is defined that communicates the time at which the set of
-resource records on a particular DNS owner name was most recently updated.
+This document specifies new mechanisms for coordination between Multicast DNS (mDNS) responders, for use cases where
+mDNS advertisements are being proxied rather than advertised directly.
+For example, a DNS-SD advertising proxy combined with an SRP registrar.
+To support these coordination mechanisms, the required API functions for an mDNS responder are specified and
+a new EDNS option Time Since Received (TSR) is defined
+that indicates the time at which the set of resource records on a particular DNS owner name was most recently updated.
 
 --- middle
 
