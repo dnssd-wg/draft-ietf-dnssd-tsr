@@ -5,23 +5,24 @@
 dnssd                                                           T. Lemon
 Internet-Draft                                                Apple Inc.
 Intended status: Standards Track                                 E. Dijk
-Expires: 18 May 2027                                   IoTconsultancy.nl
-                                                        14 November 2026
+Expires: 17 June 2027                                  IoTconsultancy.nl
+                                                        14 December 2026
 
 
- Multicast DNS conflict resolution using the Time Since Received (TSR)
-                              EDNS option
+  mDNS Responder Coordination and the Time Since Received (TSR) Option
                       draft-ietf-dnssd-tsr-latest
 
 Abstract
 
-   This document specifies a new conflict resolution mechanism for
-   Multicast DNS (mDNS), for use in cases where the advertisement is
-   being proxied, rather than advertised directly, e.g. when using a
-   combined DNS-SD advertising proxy and SRP registrar.  A new EDNS
-   option Time Since Received (TSR) is defined that communicates the
-   time at which the set of resource records on a particular DNS owner
-   name was most recently updated.
+   This document specifies new mechanisms for coordination between
+   Multicast DNS (mDNS) responders, for use cases where mDNS
+   advertisements are being proxied rather than advertised directly.
+   For example, a DNS-SD advertising proxy combined with an SRP
+   registrar.  To support these coordination mechanisms, the required
+   API functions for an mDNS responder are specified and a new EDNS
+   option Time Since Received (TSR) is defined that indicates the time
+   at which the set of resource records on a particular DNS owner name
+   was most recently updated.
 
 About This Document
 
@@ -55,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 May 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -1135,9 +1136,9 @@ Table of Contents
               Cheshire, S., Lemon, T., and E. Dijk, "Advertising Proxy
               for DNS-SD Service Registration Protocol", Work in
               Progress, Internet-Draft, draft-ietf-dnssd-advertising-
-              proxy-06, 6 July 2026,
+              proxy-07, 16 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-dnssd-
-              advertising-proxy-06>.
+              advertising-proxy-07>.
 
    [I-D.ietf-dnssd-srp-replication]
               Lemon, T., Keshavarzian, A., and J. Hui, "Automatic
