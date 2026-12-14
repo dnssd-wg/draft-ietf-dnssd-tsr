@@ -1663,9 +1663,12 @@ not completed yet).<a href="#section-3.1.1-3.2.1" class="pilcrow">¶</a></p>
           </ul>
 <p id="section-3.1.1-4">In any such cases the mDNS registrar <span class="bcp14">MUST</span> put the requested records in the probing state and treat them as tentative,
 as with any new local mDNS registration, until they have been fully probed as described in <span><a href="https://rfc-editor.org/rfc/rfc6762#section-8.1" class="relref">Section 8.1</a> of [<a href="#RFC6762" class="cite xref">RFC6762</a>]</span>.<a href="#section-3.1.1-4" class="pilcrow">¶</a></p>
-<p id="section-3.1.1-5">If probing for the owner name was already in progress, it <span class="bcp14">SHOULD</span> continue without restarting: only the proposed
-records in the authority section (<span><a href="https://rfc-editor.org/rfc/rfc6762#section-8.2" class="relref">Section 8.2</a> of [<a href="#RFC6762" class="cite xref">RFC6762</a>]</span>) are updated for the probe messages that
-are still to be sent.<a href="#section-3.1.1-5" class="pilcrow">¶</a></p>
+<p id="section-3.1.1-5">If probing for the owner name is already in progress, the mDNS registrar <span class="bcp14">MUST</span> continue probing without restarting it.
+Every probe message (<span><a href="https://rfc-editor.org/rfc/rfc6762#section-8.2" class="relref">Section 8.2</a> of [<a href="#RFC6762" class="cite xref">RFC6762</a>]</span>) and announcement (<span><a href="https://rfc-editor.org/rfc/rfc6762#section-8.3" class="relref">Section 8.3</a> of [<a href="#RFC6762" class="cite xref">RFC6762</a>]</span>) that has not yet been
+passed to the network stack for transmission, at the time the newly registered records are accepted, <span class="bcp14">MUST</span> contain the
+newly registered records instead of the older records.
+Doing so keeps the total probing time the same as for any other registration and avoids potential (large) increases
+of the probing period.<a href="#section-3.1.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1828,7 +1831,7 @@ best be redundant and hence wasteful use of multicast, and at worst might cause 
 on some mDNS registrar.<a href="#section-3.7-2" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="suppression-of-redundant-probing">
+<div id="redundant-probing">
 <section id="section-3.8">
         <h3 id="name-suppression-of-redundant-pr">
 <a href="#section-3.8" class="section-number selfRef">3.8. </a><a href="#name-suppression-of-redundant-pr" class="section-name selfRef">Suppression of redundant probing</a>

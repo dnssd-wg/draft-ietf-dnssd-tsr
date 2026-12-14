@@ -485,10 +485,15 @@ Table of Contents
    local mDNS registration, until they have been fully probed as
    described in Section 8.1 of [RFC6762].
 
-   If probing for the owner name was already in progress, it SHOULD
-   continue without restarting: only the proposed records in the
-   authority section (Section 8.2 of [RFC6762]) are updated for the
-   probe messages that are still to be sent.
+   If probing for the owner name is already in progress, the mDNS
+   registrar MUST continue probing without restarting it.  Every probe
+   message (Section 8.2 of [RFC6762]) and announcement (Section 8.3 of
+   [RFC6762]) that has not yet been passed to the network stack for
+   transmission, at the time the newly registered records are accepted,
+   MUST contain the newly registered records instead of the older
+   records.  Doing so keeps the total probing time the same as for any
+   other registration and avoids potential (large) increases of the
+   probing period.
 
 3.2.  Probing resource records on names with TSR data
 
