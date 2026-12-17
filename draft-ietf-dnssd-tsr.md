@@ -397,14 +397,14 @@ answering multiple queries that may be outstanding, and as such, it's entirely p
 mDNS registrar that supports TSR to contain some answers for which there is TSR data, and some answers for which there
 is not. It's equally possible that such a registrar will send mDNS packets containing no TSR options at all.
 
-When an mDNS message contains TSR options, for each TSR option in an mDNS message, the mDNS registrar first determines
+When an incoming mDNS message contains TSR options, for each TSR option in an mDNS message, the mDNS registrar first determines
 the owner name of the TSR option by assigning
 an index to each non-question resource record in the mDNS message. The 'RR Index' of each TSR option is then matched to the
 index of a resource record, and the owner name for that resource record is applied to the TSR option. The TSR time
 is then computed by taking the current local clock time and subtracting from it the 'Time Offset' value in
 the TSR option.
 
-If there is a TSR option in an mDNS message for which there is no matching resource record in the mDNS message, the mDNS
+If there is a TSR option in an incoming mDNS message for which there is no matching resource record in the mDNS message, the mDNS
 registrar MUST ignore that TSR option. The mDNS registrar MUST NOT use the 'RR Index' value in the TSR option to search across the
 mDNS packet since such an index can easily be out of bounds.
 
@@ -435,7 +435,7 @@ In cases where the TSR data for a particular name is present both locally and in
 MUST compare the key checksums. If these are different, then the records are always in conflict, and are handled according
 to the context of the conflict, as described in {{Section 9 of RFC6762}}.
 
-In cases where the key checksums match, the mDNS registrar MUST compare the times. When the TSR time from the mDNS message
+In cases where the key checksums match, the mDNS registrar MUST compare the TSR times. When the TSR time from the mDNS message
 is more recent than the local TSR time, the local data in the cache is flushed.
 Stale data in the local registration database is removed, and the mDNS registrant is informed that this data is stale.
 
